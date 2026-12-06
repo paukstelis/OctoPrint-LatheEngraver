@@ -151,6 +151,8 @@ class LatheEngraverPlugin(octoprint.plugin.SettingsPlugin,
         self.TERMINATE = False
         self.job_on_hold = False
 
+        self.spindle = False
+
         self.run_count = 0
         self.total_runs = 0
         self.multi = False
@@ -327,7 +329,9 @@ class LatheEngraverPlugin(octoprint.plugin.SettingsPlugin,
             a_steps_checked = False,
             walk = False,
             walk_steps = 10,
-            trinamic = False,  
+            trinamic = False,
+            laser_con = True,
+            spindle_con = False,  
         )
 
 
@@ -1447,6 +1451,15 @@ class LatheEngraverPlugin(octoprint.plugin.SettingsPlugin,
             self._le_logger.info(self.start_pos)
             return (None, )
         
+        if cmd.upper().strip() == "M3":
+            self.spindle = True
+
+        if cmd.upper().strip() == "M5":
+            self.spindle = False
+
+        if cmd.upper().strip == "M30":
+            self.spindle = False
+        
         if "SC_" in cmd.upper():
             def _replace_sc(match):
                 axis = match.group(1).upper()
@@ -1980,7 +1993,8 @@ class LatheEngraverPlugin(octoprint.plugin.SettingsPlugin,
             giveposition=[],
             togglefeed=[],
             walk=[],
-            ui_confirm=["c","r"]
+            ui_confirm=["c","r"],
+            toggle_spindle=[],
         )
 
     def on_api_command(self, command, data):
@@ -2011,6 +2025,12 @@ class LatheEngraverPlugin(octoprint.plugin.SettingsPlugin,
             else:
                 self._printer.commands("$X")
             return
+        
+        if command == "toggle_spindle":
+            if self.spindle:
+                self._printer.commands("M5")
+            else:
+                self._printer.commands("M3")
 
         #obsolete with added togglefeed
         if command == "hold":
@@ -2412,3 +2432,7 @@ def __plugin_load__():
          "octoprint.comm.protocol.gcode.queuing": __plugin_implementation__.hook_gcode_queuing,
          "octoprint.events.register_custom_events": __plugin_implementation__.register_custom_events,
          "octoprint.filemanager.extension_tree": __plugin_implementation__.get_extension_tree}
+    __plugin_helpers__ = {
+        #"get_queue_mode": __plugin_implementation__.get_queue_mode,
+        #"set_queue_mode": __plugin_implementation__.set_queue_mode,
+    }

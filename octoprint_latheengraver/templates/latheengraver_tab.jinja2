@@ -223,7 +223,7 @@
 
    <span id="laser_buttons" style="display: inline-block; vertical-align: top; margin: 20px 0px 20px 0px" >
       
-      <button id="grblLaserButton" class="btn laserbtn" style="width: 140px; border: 1px solid;" data-bind="visible: laser_mode(), enable: is_operational() && !is_printing() && state() == 'Idle', click: function() { toggleWeak() }">Weak Laser</button>
+      <button id="grblLaserButton" class="btn laserbtn laser_con" style="width: 140px; border: 1px solid;" data-bind="visible: laser_mode(), enable: is_operational() && !is_printing() && state() == 'Idle', click: function() { toggleWeak() }">Weak Laser</button>
       <br>
       <br>
       <button class="btn" style="width: 140px; border: 1px solid;" 
@@ -244,7 +244,10 @@
       <button class="btn" style="width: 140px; border: 1px solid;" data-bind="enable: is_operational() && !is_printing() && state() == 'Alarm', click: function() { sendCommand('unlock') }">Unlock</button>
       <br>
       <br>
-      <button class="btn" style="width: 140px; border: 1px solid;" data-bind="enable: is_operational() && !is_printing(), click: function() { toggle_laser() }">Laser Mode</button>
+      <button class="btn laser_con" style="width: 140px; border: 1px solid;" data-bind="visible: laser_con(), enable: is_operational() && !is_printing(), click: function() { toggle_laser() }">Laser Mode</button>
+      <br>
+      <br>
+      <button class="btn spindle_con" style="width: 140px; border: 1px solid;" data-bind="visible: spindle_con(), enable: is_operational() && !is_printing() && !laser_mode(), click: function() { toggle_spindle() }">Spindle</button>
       <br>
       <br>
       <button id="popout" class="btn" style="width: 140px; border: 1px solid;" data-bind="click: popOutControlPanel">Pop Controls</button>
