@@ -88,13 +88,13 @@ $(function() {
         self.controls = ko.observableArray([]);
 
         self.laser_mode = ko.observable(false);
+        self.spindle_con = ko.observable(false);
+        self.laser_con = ko.observable(true);
 
         tab = document.getElementById("tab_plugin_latheengraver_link");
         tab.innerHTML = tab.innerHTML.replaceAll("LatheEngraver Support", "Control");
-        
         self.popoutWindow = null; 
         
-          
         self.onBeforePrintStart = function(start_print_command) {
             console.log(self.laser_mode());
             console.log(self.multi_start);
@@ -479,6 +479,8 @@ $(function() {
             self.is_hold(self.settings.settings.plugins.latheengraver.is_hold());
             self.walk(self.settings.settings.plugins.latheengraver.walk());
             self.walk_steps(self.settings.settings.plugins.latheengraver.walk_steps());
+            self.laser_con(self.settings.settings.plugins.latheengraver.laser_con());
+            self.spindle_con(self.settings.settings.plugins.latheengraver.spindle_con())
 
             self.distance(self.settings.settings.plugins.latheengraver.control_distance());
             self.settings.settings.plugins.latheengraver.control_distance.subscribe(function(newValue) {
@@ -732,6 +734,11 @@ $(function() {
             }
 
         };
+
+
+        self.toggle_spindle = function() {
+            OctoPrint.simpleApiCommand("latheengraver", "toggle_spindle");
+        }
 
         self.fsClick = function() {  
             $body.toggleClass('inlineFullscreen');
